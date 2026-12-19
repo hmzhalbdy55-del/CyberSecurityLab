@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberSecurityLab | فاحص الجهاز</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:Tahoma,Arial,sans-serif;
+    background:#0b1220;
+    color:#fff;
+    line-height:1.8;
+}
+header{
+    text-align:center;
+    padding:35px 15px;
+    background:linear-gradient(135deg,#102b50,#075985);
+}
+header h1{margin:0;font-size:27px}
+header p{color:#cbd5e1}
+.container{
+    max-width:750px;
+    margin:30px auto;
+    padding:20px;
+}
+.card{
+    background:#172337;
+    border:1px solid #293b54;
+    border-radius:15px;
+    padding:22px;
+    margin-bottom:20px;
+}
+h2{color:#38bdf8;margin-top:0}
+button{
+    border:0;
+    border-radius:9px;
+    padding:13px 22px;
+    font-size:16px;
+    cursor:pointer;
+    font-weight:bold;
+    margin:5px;
+}
+.start{background:#0ea5e9;color:white}
+.copy{background:#16a34a;color:white}
+.result{
+    display:none;
+    margin-top:20px;
+}
+.item{
+    background:#0d192b;
+    padding:12px;
+    margin:9px 0;
+    border-radius:8px;
+    border-right:4px solid #38bdf8;
+    overflow-wrap:anywhere;
+}
+.label{color:#94a3b8;font-size:13px}
+.value{font-weight:bold;color:#fff}
+.notice{
+    color:#cbd5e1;
+    background:#243449;
+    padding:13px;
+    border-radius:9px;
+    font-size:14px;
+}
+footer{
+    text-align:center;
+    padding:20px;
+    color:#94a3b8;
+    font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🛡️ CyberSecurityLab</h1>
+    <p>مختبر الأمن السيبراني التعليمي</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+    <h2>🔍 فحص معلومات الجهاز</h2>
+
+    <p>
+    تتيح لك هذه الأداة معرفة بعض المعلومات التقنية
+    التي يوفرها متصفحك عن جهازك.
+    </p>
+
+    <div class="notice">
+    🔒 الخصوصية أولاً:
+    لن يتم إرسال معلوماتك إلى أي خادم.
+    ستظهر النتائج على جهازك فقط.
+    لا نطلب موقعك الجغرافي أو ملفاتك أو كلمات مرورك.
+    </div>
+
+    <br>
+
+    <button class="start" onclick="scanDevice()">
+        موافق - ابدأ الفحص
+    </button>
+
+    <div id="result" class="result">
+        <h2>📋 نتائج الفحص</h2>
+
+        <div id="details"></div>
+
+        <button class="copy" onclick="copyResults()">
+            📋 نسخ تقرير الفحص
+        </button>
+    </div>
+</div>
+
+<div class="card">
+    <h2>ℹ️ عن المشروع</h2>
+    <p>
+    CyberSecurityLab مشروع تعليمي للتوعية بالأمن السيبراني
+    والتعرف على المعلومات التقنية التي يمكن للمتصفح إتاحتها.
+    </p>
+</div>
+
+</div>
+
+<footer>
+    CyberSecurityLab © 2026
+    <br>
+    مشروع تعليمي للأمن السيبراني
+</footer>
+
+<script>
+
+let report = "";
+
+function getBrowser(){
+    const ua = navigator.userAgent;
+
+    if(ua.includes("Edg/")) return "Microsoft Edge";
+    if(ua.includes("Firefox/")) return "Mozilla Firefox";
+    if(ua.includes("SamsungBrowser")) return "Samsung Internet";
+    if(ua.includes("Chrome/")) return "Google Chrome";
+    if(ua.includes("Safari/")) return "Safari";
+
+    return "متصفح غير محدد";
+}
+
+function getOS(){
+    const ua = navigator.userAgent;
+
+    if(ua.includes("Android")) return "Android";
+    if(ua.includes("iPhone") || ua.includes("iPad")) return "iOS";
+    if(ua.includes("Windows")) return "Windows";
+    if(ua.includes("Mac OS")) return "macOS";
+    if(ua.includes("Linux")) return "Linux";
+
+    return "غير معروف";
+}
+
+function scanDevice(){
+
+    const data = [
+        ["المتصفح",getBrowser()],
+        ["نظام التشغيل",getOS()],
+        ["لغة الجهاز",navigator.language],
+        ["عدد اللغات",navigator.languages.length],
+        ["دقة الشاشة",screen.width+" × "+screen.height],
+        ["حجم نافذة المتصفح",window.innerWidth+" × "+window.innerHeight],
+        ["عدد أنوية المعالج المعلن",navigator.hardwareConcurrency || "غير متاح"],
+        ["الذاكرة التقريبية المعلنة",navigator.deviceMemory ? navigator.deviceMemory+" GB" : "غير متاح"],
+        ["المنطقة الزمنية",Intl.DateTimeFormat().resolvedOptions().timeZone],
+        ["تاريخ ووقت الفحص",new Date().toLocaleString("ar")]
+    ];
+
+    report = "تقرير CyberSecurityLab\n\n";
+
+    const details = document.getElementById("details");
+    details.innerHTML = "";
+
+    data.forEach(item => {
+
+        report += item[0]+": "+item[1]+"\n";
+
+        const box = document.createElement("div");
+        box.className = "item";
+
+        const label = document.createElement("div");
+        label.className = "label";
+        label.textContent = item[0];
+
+        const value = document.createElement("div");
+        value.className = "value";
+        value.textContent = item[1];
+
+        box.appendChild(label);
+        box.appendChild(value);
+
+        details.appendChild(box);
+    });
+
+    document.getElementById("result").style.display="block";
+}
+
+function copyResults(){
+
+    if(!report) return;
+
+    if(navigator.clipboard && window.isSecureContext){
+        navigator.clipboard.writeText(report)
+        .then(()=>alert("تم نسخ التقرير بنجاح"));
+    }else{
+        alert("تعذر النسخ تلقائياً. يمكنك تحديد التقرير ونسخه.");
+    }
+}
+
+</script>
+
+</body>
+</html>
